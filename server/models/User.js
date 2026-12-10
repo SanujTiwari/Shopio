@@ -1,4 +1,5 @@
 import bcrypt from "bcryptjs";
+import crypto from "crypto";
 import { pool } from "../config/db.js";
 
 const DEFAULT_ADDRESS = {
@@ -18,6 +19,7 @@ const formatUser = (row, includePassword = false) => {
     role: row.role,
     phone: row.phone || "",
     address: row.address || { ...DEFAULT_ADDRESS },
+    isActive: row.is_active !== false,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -56,7 +58,7 @@ const User = {
         name.trim(),
         email.toLowerCase().trim(),
         hashedPassword,
-        role,
+        role === "admin" ? "admin" : "user",
         phone,
         JSON.stringify({ ...DEFAULT_ADDRESS, ...address }),
       ]
@@ -64,11 +66,12 @@ const User = {
     return formatUser(rows[0], false);
   },
 
-  async updateById(id, { name, phone, address, password }) {
+  async updateById(id, { name, email, phone, address, password }) {
     const existing = await this.findById(id, { includePassword: true });
     if (!existing) return null;
 
-    const nextName = name !== undefined ? name.trim() : existing.name;
+    const nextName = name !== undefined && name.trim() ? name.trim() : existing.name;
+    const nextEmail = email !== undefined && email.trim() ? email.toLowerCase().trim() : existing.email;
     const nextPhone = phone !== undefined ? phone : existing.phone;
     const nextAddress = address
       ? { ...existing.address, ...address }
@@ -82,12 +85,48 @@ const User = {
 
     const { rows } = await pool.query(
       `UPDATE users
-       SET name = $1, phone = $2, address = $3, password = $4, updated_at = NOW()
-       WHERE id = $5
+       SET name = $1, email = $2, phone = $3, address = $4, password = $5, updated_at = NOW()
+       WHERE id = $6
        RETURNING *`,
-      [nextName, nextPhone, JSON.stringify(nextAddress), nextPassword, id]
+      [nextName, nextEmail, nextPhone, JSON.stringify(nextAddress), nextPassword, id]
     );
     return formatUser(rows[0], false);
+  },
+
+  async createResetToken(email) {
+    const rawToken = crypto.randomBytes(20).toString("hex");
+    const hashedToken = crypto.createHash("sha256").update(rawToken).digest("hex");
+    const expires = new Date(Date.now() + 15 * 60 * 1000);
+
+    const { rowCount } = await pool.query(
+      `UPDATE users SET reset_token = $1, reset_token_expires = $2 WHERE email = $3`,
+      [hashedToken, expires, email.toLowerCase().trim()]
+    );
+    if (rowCount === 0) return null;
+    return rawToken;
+  },
+
+  async resetPasswordWithToken(rawToken, newPassword) {
+    const hashedToken = crypto.createHash("sha256").update(rawToken).digest("hex");
+    const { rows } = await pool.query(
+      `SELECT id FROM users
+       WHERE reset_token = $1 AND reset_token_expires > NOW()
+       LIMIT 1`,
+      [hashedToken]
+    );
+    if (rows.length === 0) return null;
+
+    const salt = await bcrypt.genSalt(12);
+    const hashedPassword = await bcrypt.hash(newPassword, salt);
+
+    const { rows: updated } = await pool.query(
+      `UPDATE users
+       SET password = $1, reset_token = NULL, reset_token_expires = NULL, updated_at = NOW()
+       WHERE id = $2
+       RETURNING *`,
+      [hashedPassword, rows[0].id]
+    );
+    return formatUser(updated[0], false);
   },
 
   async comparePassword(candidatePassword, hashedPassword) {

@@ -133,9 +133,19 @@ const ProductCard = ({ product, index = 0 }) => {
               {product.description}
             </p>
             <div className="flex items-center justify-between pt-2">
-              <span className="text-lg font-bold text-[#1E2336]">
-                ₹{product.price.toLocaleString()}
-              </span>
+              <div className="flex items-baseline gap-2">
+                <span className="text-lg font-bold text-[#1E2336]">
+                  ₹{(product.discountPrice && product.discountPrice < product.price
+                    ? product.discountPrice
+                    : product.price
+                  ).toLocaleString()}
+                </span>
+                {product.discountPrice && product.discountPrice < product.price && (
+                  <span className="text-xs text-gray-400 line-through">
+                    ₹{product.price.toLocaleString()}
+                  </span>
+                )}
+              </div>
               <div className="flex items-center gap-1 text-amber-500">
                 <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                 <span className="text-xs font-semibold text-gray-600">

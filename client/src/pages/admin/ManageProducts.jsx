@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { motion, AnimatePresence } from "framer-motion";
-import { Plus, Pencil, Trash2, Search, ArrowLeft } from "lucide-react";
+import { Plus, Pencil, Trash2, Search } from "lucide-react";
 import {
   fetchProducts,
   createProduct,
   updateProduct,
   deleteProduct,
 } from "../../redux/slices/productSlice";
+import AdminLayout from "../../components/admin/AdminLayout";
 import ProductForm from "../../components/admin/ProductForm";
 import Pagination from "../../components/ui/Pagination";
 import toast from "react-hot-toast";
@@ -61,17 +61,11 @@ const ManageProducts = () => {
   };
 
   return (
-    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <AdminLayout>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <Link
-            to="/admin"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 hover:text-[#F97316] mb-2"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" /> Back to Dashboard
-          </Link>
           <h1 className="text-2xl sm:text-3xl font-bold text-[#1E2336]">
-            Admin Panel — Manage Items
+            Manage Products
           </h1>
           <p className="text-sm text-gray-500 mt-0.5">
             Add, edit, or remove store products ({total} total items)
@@ -111,7 +105,6 @@ const ManageProducts = () => {
         )}
       </AnimatePresence>
 
-      {/* Search Bar */}
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 flex items-center gap-3">
         <Search className="w-4 h-4 text-gray-400 shrink-0" />
         <input
@@ -126,7 +119,6 @@ const ManageProducts = () => {
         />
       </div>
 
-      {/* Items Table */}
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -176,6 +168,11 @@ const ManageProducts = () => {
                   <td className="py-3 px-4 text-gray-600">{p.category}</td>
                   <td className="py-3 px-4 font-bold text-[#1E2336]">
                     ₹{p.price.toLocaleString()}
+                    {p.discountPrice && p.discountPrice < p.price && (
+                      <span className="block text-xs text-emerald-600 font-medium">
+                        Sale: ₹{p.discountPrice.toLocaleString()}
+                      </span>
+                    )}
                   </td>
                   <td className="py-3 px-4">
                     <span
@@ -223,7 +220,7 @@ const ManageProducts = () => {
                     colSpan={6}
                     className="py-10 text-center text-gray-500 text-sm"
                   >
-                    No products found. Click "Add New Item" to add one!
+                    No products found.
                   </td>
                 </tr>
               )}
@@ -233,7 +230,7 @@ const ManageProducts = () => {
       </div>
 
       <Pagination page={page} pages={pages} onPageChange={setCurrentPage} />
-    </div>
+    </AdminLayout>
   );
 };
 

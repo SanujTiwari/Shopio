@@ -37,6 +37,15 @@ export const fetchOrderById = createAsyncThunk("orders/fetchOne", async (id, { r
   }
 });
 
+export const cancelOrder = createAsyncThunk("orders/cancel", async (id, { rejectWithValue }) => {
+  try {
+    const { data } = await api.put(`/orders/${id}/cancel`);
+    return data;
+  } catch (error) {
+    return rejectWithValue(error.message);
+  }
+});
+
 export const updateOrderStatus = createAsyncThunk("orders/updateStatus", async ({ id, updates }, { rejectWithValue }) => {
   try {
     const { data } = await api.put(`/orders/${id}`, updates);
@@ -77,6 +86,10 @@ const orderSlice = createSlice({
       })
       .addCase(fetchAllOrders.rejected, (state, action) => { state.loading = false; state.error = action.payload; })
       .addCase(fetchOrderById.fulfilled, (state, action) => { state.current = action.payload; })
+      .addCase(cancelOrder.fulfilled, (state, action) => {
+        const idx = state.items.findIndex((o) => o._id === action.payload._id);
+        if (idx !== -1) state.items[idx] = action.payload;
+      })
       .addCase(updateOrderStatus.fulfilled, (state, action) => {
         const idx = state.allOrders.findIndex((o) => o._id === action.payload._id);
         if (idx !== -1) state.allOrders[idx] = action.payload;

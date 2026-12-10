@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { HiShoppingBag, HiArrowRight, HiTrash } from "react-icons/hi2";
 import { fetchCart, clearCart } from "../redux/slices/cartSlice";
 import CartItem from "../components/cart/CartItem";
+import toast from "react-hot-toast";
 
 const Cart = () => {
   const dispatch = useDispatch();
@@ -16,10 +17,26 @@ const Cart = () => {
     if (user) dispatch(fetchCart());
   }, [user, dispatch]);
 
-  const subtotal = items.reduce(
-    (sum, item) => sum + (item.product?.price || 0) * item.quantity,
-    0
-  );
+  const totalUnits = items.reduce((sum, item) => sum + item.quantity, 0);
+
+  const subtotal = items.reduce((sum, item) => {
+    const unitPrice =
+      item.product?.discountPrice && item.product.discountPrice < item.product.price
+        ? item.product.discountPrice
+        : item.product?.price || 0;
+    return sum + unitPrice * item.quantity;
+  }, 0);
+
+  const discountSaved = items.reduce((sum, item) => {
+    if (
+      item.product?.discountPrice &&
+      item.product.discountPrice < item.product.price
+    ) {
+      return sum + (item.product.price - item.product.discountPrice) * item.quantity;
+    }
+    return sum;
+  }, 0);
+
   const shipping = subtotal > 999 ? 0 : 99;
   const total = subtotal + shipping;
 
@@ -29,7 +46,9 @@ const Cart = () => {
         <HiShoppingBag className="w-16 h-16 text-gray-400 mx-auto mb-4" />
         <h2 className="text-2xl font-bold text-gray-800 mb-2">Please sign in</h2>
         <p className="text-gray-600 mb-6">Login to view your cart</p>
-        <Link to="/login" className="btn-primary">Sign In</Link>
+        <Link to="/login" className="btn-primary">
+          Sign In
+        </Link>
       </div>
     );
   }
@@ -37,10 +56,10 @@ const Cart = () => {
   if (!loading && items.length === 0) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-        <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
-          <HiShoppingBag className="w-20 h-20 text-gray-400 mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-gray-800 mb-2">Your cart is empty</h2>
-          <p className="text-gray-600 mb-6">Add some items to get started</p>
+        <motion.div initial={{ scale: 0.85, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
+          <HiShoppingBag className="w-20 h-20 text-gray-300 mx-auto mb-4" />
+          <h2 className="text-2xl font-bold text-[#1E2336] mb-2">Your cart is empty</h2>
+          <p className="text-gray-500 mb-6">Add some items to get started</p>
           <Link to="/products" className="btn-primary inline-flex items-center gap-2">
             Continue Shopping <HiArrowRight className="w-4 h-4" />
           </Link>
@@ -52,11 +71,20 @@ const Cart = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="flex items-center justify-between mb-8">
-        <motion.h1 initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="section-title">
-          Shopping Cart
-        </motion.h1>
+        <div>
+          <motion.h1 initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="section-title">
+            Shopping Cart
+          </motion.h1>
+          <p className="text-sm text-gray-500 mt-1">
+            {totalUnits} {totalUnits === 1 ? "item" : "items"} in your cart
+          </p>
+        </div>
+
         <button
-          onClick={() => dispatch(clearCart())}
+          onClick={async () => {
+            await dispatch(clearCart());
+            toast.success("Cart cleared");
+          }}
           className="text-sm text-gray-600 hover:text-red-500 flex items-center gap-1 transition-colors"
         >
           <HiTrash className="w-4 h-4" /> Clear All
@@ -76,29 +104,39 @@ const Cart = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="card p-6 sticky top-28 space-y-4"
+            className="card p-6 sticky top-24 space-y-4"
           >
             <h3 className="text-lg font-bold text-[#1E2336]">Order Summary</h3>
 
             <div className="space-y-3 text-sm">
               <div className="flex justify-between text-gray-700">
-                <span>Subtotal ({items.length} items)</span>
-                <span>₹{subtotal.toLocaleString()}</span>
+                <span>Subtotal ({totalUnits} items)</span>
+                <span className="font-medium">₹{subtotal.toLocaleString()}</span>
               </div>
+
+              {discountSaved > 0 && (
+                <div className="flex justify-between text-emerald-600">
+                  <span>Discount Savings</span>
+                  <span>-₹{discountSaved.toLocaleString()}</span>
+                </div>
+              )}
+
               <div className="flex justify-between text-gray-700">
                 <span>Shipping</span>
-                <span className={shipping === 0 ? "text-emerald-600" : ""}>
+                <span className={shipping === 0 ? "text-emerald-600 font-semibold" : ""}>
                   {shipping === 0 ? "FREE" : `₹${shipping}`}
                 </span>
               </div>
+
               {shipping > 0 && (
                 <p className="text-xs text-gray-500">
-                  Free shipping on orders over ₹999
+                  Add ₹{(1000 - subtotal).toLocaleString()} more for free shipping!
                 </p>
               )}
+
               <div className="border-t border-gray-200 pt-3 flex justify-between text-lg font-bold text-[#1E2336]">
                 <span>Total</span>
-                <span className="gradient-text">₹{total.toLocaleString()}</span>
+                <span className="text-[#F97316]">₹{total.toLocaleString()}</span>
               </div>
             </div>
 

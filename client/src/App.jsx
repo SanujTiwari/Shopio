@@ -16,11 +16,16 @@ import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 import Profile from "./pages/Profile";
 import OrderHistory from "./pages/OrderHistory";
 import Dashboard from "./pages/admin/Dashboard";
 import ManageProducts from "./pages/admin/ManageProducts";
 import ManageOrders from "./pages/admin/ManageOrders";
+import ManageInventory from "./pages/admin/ManageInventory";
+import ManageCategories from "./pages/admin/ManageCategories";
+import ManageCustomers from "./pages/admin/ManageCustomers";
 
 const ProtectedRoute = ({ children }) => {
   const { user } = useSelector((state) => state.auth);
@@ -51,6 +56,8 @@ const App = () => {
           <Route path="/support" element={<Support />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
 
           <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
           <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
@@ -59,7 +66,10 @@ const App = () => {
 
           <Route path="/admin" element={<AdminRoute><Dashboard /></AdminRoute>} />
           <Route path="/admin/products" element={<AdminRoute><ManageProducts /></AdminRoute>} />
+          <Route path="/admin/inventory" element={<AdminRoute><ManageInventory /></AdminRoute>} />
+          <Route path="/admin/categories" element={<AdminRoute><ManageCategories /></AdminRoute>} />
           <Route path="/admin/orders" element={<AdminRoute><ManageOrders /></AdminRoute>} />
+          <Route path="/admin/customers" element={<AdminRoute><ManageCustomers /></AdminRoute>} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

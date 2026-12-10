@@ -15,6 +15,7 @@ export const addToCart = async (req, res, next) => {
     const cart = await Cart.addItem(req.user._id, productId, quantity);
     res.json(cart);
   } catch (error) {
+    if (error.statusCode) res.status(error.statusCode);
     next(error);
   }
 };
@@ -25,6 +26,11 @@ export const updateCartItem = async (req, res, next) => {
     const { itemId } = req.params;
 
     const result = await Cart.updateItemQuantity(req.user._id, itemId, quantity);
+
+    if (result.status === "invalid_quantity" || result.status === "insufficient_stock") {
+      res.status(400);
+      throw new Error(result.message);
+    }
 
     if (result.status === "cart_not_found") {
       res.status(404);

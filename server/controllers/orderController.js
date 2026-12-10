@@ -1,42 +1,77 @@
+import crypto from "crypto";
 import Order from "../models/Order.js";
-import Cart from "../models/Cart.js";
+
+const VALID_ORDER_STATUSES = [
+  "pending",
+  "confirmed",
+  "processing",
+  "shipped",
+  "delivered",
+  "cancelled",
+];
+const VALID_PAYMENT_STATUSES = ["pending", "paid", "failed"];
 
 export const createOrder = async (req, res, next) => {
   try {
-    const { shippingAddress, razorpayOrderId, razorpayPaymentId, razorpaySignature } = req.body;
-
-    const cart = await Cart.findOrCreateByUserId(req.user._id);
-
-    if (!cart || cart.items.length === 0) {
-      res.status(400);
-      throw new Error("Cart is empty");
-    }
-
-    const items = cart.items.map((item) => ({
-      product: item.product._id,
-      title: item.product.title,
-      price: item.product.price,
-      image: item.product.image,
-      quantity: item.quantity,
-    }));
-
-    const totalPrice = items.reduce(
-      (sum, item) => sum + item.price * item.quantity,
-      0
-    );
-
-    const order = await Order.createFromCart({
-      userId: req.user._id,
-      items,
+    const {
       shippingAddress,
-      totalPrice,
+      paymentMethod = "cod",
       razorpayOrderId,
       razorpayPaymentId,
       razorpaySignature,
+    } = req.body;
+
+    if (
+      !shippingAddress ||
+      !shippingAddress.street?.trim() ||
+      !shippingAddress.city?.trim() ||
+      !shippingAddress.state?.trim() ||
+      !shippingAddress.zipCode?.trim() ||
+      !shippingAddress.country?.trim()
+    ) {
+      res.status(400);
+      throw new Error("Complete shipping address is required");
+    }
+
+    let isVerifiedOnlinePayment = false;
+    if (paymentMethod === "razorpay") {
+      if (!razorpayOrderId || !razorpayPaymentId || !razorpaySignature) {
+        res.status(400);
+        throw new Error("Missing Razorpay payment verification details");
+      }
+      const secret = process.env.RAZORPAY_KEY_SECRET;
+      if (!secret || secret === "your_razorpay_secret") {
+        res.status(503);
+        throw new Error("Razorpay is not configured on the server");
+      }
+      const expectedSignature = crypto
+        .createHmac("sha256", secret)
+        .update(`${razorpayOrderId}|${razorpayPaymentId}`)
+        .digest("hex");
+
+      if (expectedSignature !== razorpaySignature) {
+        res.status(400);
+        throw new Error("Invalid payment signature");
+      }
+      isVerifiedOnlinePayment = true;
+    } else if (paymentMethod !== "cod") {
+      res.status(400);
+      throw new Error("Unsupported payment method");
+    }
+
+    const order = await Order.createFromCart({
+      userId: req.user._id,
+      shippingAddress,
+      paymentMethod,
+      razorpayOrderId,
+      razorpayPaymentId,
+      razorpaySignature,
+      isVerifiedOnlinePayment,
     });
 
     res.status(201).json(order);
   } catch (error) {
+    if (error.statusCode) res.status(error.statusCode);
     next(error);
   }
 };
@@ -73,12 +108,41 @@ export const getOrderById = async (req, res, next) => {
   }
 };
 
+export const cancelMyOrder = async (req, res, next) => {
+  try {
+    const order = await Order.findById(req.params.id);
+    if (!order) {
+      res.status(404);
+      throw new Error("Order not found");
+    }
+
+    if (order.user.toString() !== req.user._id.toString()) {
+      res.status(403);
+      throw new Error("Not authorized");
+    }
+
+    if (!["pending", "confirmed", "processing"].includes(order.orderStatus)) {
+      res.status(400);
+      throw new Error(`Order cannot be cancelled once it is ${order.orderStatus}`);
+    }
+
+    const cancelled = await Order.updateStatus(order._id, {
+      orderStatus: "cancelled",
+    });
+    res.json(cancelled);
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const getAllOrders = async (req, res, next) => {
   try {
     const page = parseInt(req.query.page) || 1;
     const limit = parseInt(req.query.limit) || 20;
+    const status = req.query.status || "";
+    const search = req.query.search || "";
 
-    const result = await Order.findAll({ page, limit });
+    const result = await Order.findAll({ page, limit, status, search });
     res.json(result);
   } catch (error) {
     next(error);
@@ -87,9 +151,20 @@ export const getAllOrders = async (req, res, next) => {
 
 export const updateOrderStatus = async (req, res, next) => {
   try {
+    const { orderStatus, paymentStatus } = req.body;
+
+    if (orderStatus && !VALID_ORDER_STATUSES.includes(orderStatus)) {
+      res.status(400);
+      throw new Error("Invalid order status");
+    }
+    if (paymentStatus && !VALID_PAYMENT_STATUSES.includes(paymentStatus)) {
+      res.status(400);
+      throw new Error("Invalid payment status");
+    }
+
     const updatedOrder = await Order.updateStatus(req.params.id, {
-      orderStatus: req.body.orderStatus,
-      paymentStatus: req.body.paymentStatus,
+      orderStatus,
+      paymentStatus,
     });
 
     if (!updatedOrder) {

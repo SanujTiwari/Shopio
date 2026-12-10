@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import {
   Ripple,
@@ -168,6 +168,15 @@ const Login = () => {
             goTo={goToRegister}
             googleLogin="Login with Google"
           />
+
+          <div className="mt-3 text-right">
+            <Link
+              to="/forgot-password"
+              className="text-xs font-semibold text-[#F97316] hover:underline"
+            >
+              Forgot password?
+            </Link>
+          </div>
           
           <div className="mt-8">
             <div className="relative flex items-center py-5">

@@ -2,7 +2,14 @@ import { motion } from "framer-motion";
 import { ORDER_STATUS_COLORS, PAYMENT_STATUS_COLORS } from "../../utils/constants";
 
 const OrderTable = ({ orders, onStatusChange, showUser = true }) => {
-  const statusOptions = ["processing", "shipped", "delivered", "cancelled"];
+  const statusOptions = [
+    "pending",
+    "confirmed",
+    "processing",
+    "shipped",
+    "delivered",
+    "cancelled",
+  ];
 
   return (
     <div className="overflow-x-auto">
@@ -16,7 +23,7 @@ const OrderTable = ({ orders, onStatusChange, showUser = true }) => {
             <th className="text-left py-3 px-4 font-semibold text-gray-700">Payment</th>
             <th className="text-left py-3 px-4 font-semibold text-gray-700">Status</th>
             <th className="text-left py-3 px-4 font-semibold text-gray-700">Date</th>
-            {onStatusChange && <th className="text-left py-3 px-4 font-semibold text-gray-700">Action</th>}
+            {onStatusChange && <th className="text-left py-3 px-4 font-semibold text-gray-700">Update Status</th>}
           </tr>
         </thead>
         <tbody>
@@ -29,7 +36,7 @@ const OrderTable = ({ orders, onStatusChange, showUser = true }) => {
               className="border-b border-gray-100 hover:bg-gray-50 transition-colors"
             >
               <td className="py-3 px-4 font-mono text-xs text-gray-600">
-                {order._id.slice(-8)}
+                #{order._id.slice(-8).toUpperCase()}
               </td>
               {showUser && (
                 <td className="py-3 px-4">
@@ -43,7 +50,7 @@ const OrderTable = ({ orders, onStatusChange, showUser = true }) => {
               </td>
               <td className="py-3 px-4">
                 <span className={`badge ${PAYMENT_STATUS_COLORS[order.paymentStatus]}`}>
-                  {order.paymentStatus}
+                  {order.paymentMethod?.toUpperCase() || "COD"} · {order.paymentStatus}
                 </span>
               </td>
               <td className="py-3 px-4">
@@ -59,7 +66,7 @@ const OrderTable = ({ orders, onStatusChange, showUser = true }) => {
                   <select
                     value={order.orderStatus}
                     onChange={(e) => onStatusChange(order._id, { orderStatus: e.target.value })}
-                    className="input-field text-xs py-1.5 px-2"
+                    className="bg-[#F4F5F7] border border-gray-200 rounded-lg text-xs font-medium text-[#1E2336] py-1.5 px-2.5"
                   >
                     {statusOptions.map((s) => (
                       <option key={s} value={s}>{s}</option>

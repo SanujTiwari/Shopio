@@ -7,6 +7,7 @@ const formatProduct = (row) => {
     title: row.title,
     description: row.description,
     price: Number(row.price),
+    discountPrice: row.discount_price !== null && row.discount_price !== undefined ? Number(row.discount_price) : null,
     category: row.category,
     image: row.image,
     stock: row.stock,
@@ -74,7 +75,7 @@ const Product = {
     return {
       products: rows.map(formatProduct),
       page,
-      pages: Math.ceil(total / limit),
+      pages: Math.ceil(total / limit) || 1,
       total,
     };
   },
@@ -87,6 +88,14 @@ const Product = {
     return formatProduct(rows[0]);
   },
 
+  async findRelated(category, excludeId, limit = 4) {
+    const { rows } = await pool.query(
+      "SELECT * FROM products WHERE category = $1 AND id != $2 ORDER BY ratings DESC, created_at DESC LIMIT $3",
+      [category, excludeId, limit]
+    );
+    return rows.map(formatProduct);
+  },
+
   async findFeatured(limit = 8) {
     const { rows } = await pool.query(
       "SELECT * FROM products WHERE featured = TRUE ORDER BY created_at DESC LIMIT $1",
@@ -97,9 +106,13 @@ const Product = {
 
   async getCategories() {
     const { rows } = await pool.query(
+      "SELECT name FROM categories ORDER BY name ASC"
+    );
+    if (rows.length > 0) return rows.map((r) => r.name);
+    const { rows: prodCats } = await pool.query(
       "SELECT DISTINCT category FROM products ORDER BY category ASC"
     );
-    return rows.map((r) => r.category);
+    return prodCats.map((r) => r.category);
   },
 
   async create(data) {
@@ -107,6 +120,7 @@ const Product = {
       title,
       description,
       price,
+      discountPrice = null,
       category,
       image,
       stock = 0,
@@ -116,13 +130,14 @@ const Product = {
     } = data;
 
     const { rows } = await pool.query(
-      `INSERT INTO products (title, description, price, category, image, stock, ratings, num_reviews, featured)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+      `INSERT INTO products (title, description, price, discount_price, category, image, stock, ratings, num_reviews, featured)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
        RETURNING *`,
       [
         title.trim(),
         description,
         price,
+        discountPrice || null,
         category,
         image,
         stock,
@@ -142,6 +157,7 @@ const Product = {
       title: data.title !== undefined ? data.title.trim() : existing.title,
       description: data.description !== undefined ? data.description : existing.description,
       price: data.price !== undefined ? data.price : existing.price,
+      discountPrice: data.discountPrice !== undefined ? (data.discountPrice || null) : existing.discountPrice,
       category: data.category !== undefined ? data.category : existing.category,
       image: data.image !== undefined ? data.image : existing.image,
       stock: data.stock !== undefined ? data.stock : existing.stock,
@@ -152,14 +168,15 @@ const Product = {
 
     const { rows } = await pool.query(
       `UPDATE products
-       SET title = $1, description = $2, price = $3, category = $4, image = $5,
-           stock = $6, ratings = $7, num_reviews = $8, featured = $9, updated_at = NOW()
-       WHERE id = $10
+       SET title = $1, description = $2, price = $3, discount_price = $4, category = $5, image = $6,
+           stock = $7, ratings = $8, num_reviews = $9, featured = $10, updated_at = NOW()
+       WHERE id = $11
        RETURNING *`,
       [
         fields.title,
         fields.description,
         fields.price,
+        fields.discountPrice,
         fields.category,
         fields.image,
         fields.stock,
@@ -170,6 +187,54 @@ const Product = {
       ]
     );
     return formatProduct(rows[0]);
+  },
+
+  async getReviews(productId) {
+    const { rows } = await pool.query(
+      "SELECT * FROM reviews WHERE product_id = $1 ORDER BY created_at DESC",
+      [productId]
+    );
+    return rows.map((r) => ({
+      _id: r.id,
+      user: r.user_id,
+      userName: r.user_name,
+      rating: r.rating,
+      comment: r.comment,
+      createdAt: r.created_at,
+    }));
+  },
+
+  async addReview(productId, { userId, userName, rating, comment }) {
+    const client = await pool.connect();
+    try {
+      await client.query("BEGIN");
+      await client.query(
+        `INSERT INTO reviews (product_id, user_id, user_name, rating, comment)
+         VALUES ($1, $2, $3, $4, $5)
+         ON CONFLICT (product_id, user_id)
+         DO UPDATE SET rating = EXCLUDED.rating, comment = EXCLUDED.comment, user_name = EXCLUDED.user_name, created_at = NOW()`,
+        [productId, userId, userName, rating, comment]
+      );
+
+      const { rows: stats } = await client.query(
+        `SELECT COUNT(*)::int AS count, COALESCE(AVG(rating), 0)::numeric(3,2) AS avg
+         FROM reviews WHERE product_id = $1`,
+        [productId]
+      );
+
+      await client.query(
+        `UPDATE products SET ratings = $1, num_reviews = $2, updated_at = NOW() WHERE id = $3`,
+        [stats[0].avg, stats[0].count, productId]
+      );
+
+      await client.query("COMMIT");
+      return this.getReviews(productId);
+    } catch (err) {
+      await client.query("ROLLBACK");
+      throw err;
+    } finally {
+      client.release();
+    }
   },
 
   async deleteById(id) {

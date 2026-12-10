@@ -9,6 +9,8 @@ import { addToCart } from "../redux/slices/cartSlice";
 import { toggleWishlist } from "../redux/slices/wishlistSlice";
 import { useCartAnimation } from "../context/CartAnimationContext";
 import { ProductDetailSkeleton } from "../components/ui/Skeleton";
+import ProductCard from "../components/product/ProductCard";
+import api from "../api/axios";
 import toast from "react-hot-toast";
 
 const ProductDetails = () => {
@@ -21,6 +23,32 @@ const ProductDetails = () => {
   const { flyToCart } = useCartAnimation() || {};
   const [quantity, setQuantity] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewComment, setReviewComment] = useState("");
+  const [submittingReview, setSubmittingReview] = useState(false);
+
+  const handleReviewSubmit = async (e) => {
+    e.preventDefault();
+    if (!user) {
+      toast.error("Please sign in to leave a review");
+      navigate("/login");
+      return;
+    }
+    setSubmittingReview(true);
+    try {
+      await api.post(`/products/${product._id}/reviews`, {
+        rating: reviewRating,
+        comment: reviewComment,
+      });
+      toast.success("Review submitted!");
+      setReviewComment("");
+      dispatch(fetchProduct(id));
+    } catch (err) {
+      toast.error(err.message || "Could not submit review");
+    } finally {
+      setSubmittingReview(false);
+    }
+  };
 
   const isWishlisted = product
     ? wishlistItems.some((item) => item._id === product._id)
@@ -105,8 +133,18 @@ const ProductDetails = () => {
 
           <p className="text-gray-700 leading-relaxed">{product.description}</p>
 
-          <div className="text-4xl font-bold gradient-text">
-            ₹{product.price.toLocaleString()}
+          <div className="flex items-baseline gap-3">
+            <span className="text-4xl font-bold text-[#F97316]">
+              ₹{(product.discountPrice && product.discountPrice < product.price
+                ? product.discountPrice
+                : product.price
+              ).toLocaleString()}
+            </span>
+            {product.discountPrice && product.discountPrice < product.price && (
+              <span className="text-lg text-gray-400 line-through">
+                ₹{product.price.toLocaleString()}
+              </span>
+            )}
           </div>
 
           <div className="card p-4 space-y-4">
@@ -203,6 +241,103 @@ const ProductDetails = () => {
           </div>
         </motion.div>
       </div>
+
+      {/* Reviews Section */}
+      <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="lg:col-span-5">
+          <form onSubmit={handleReviewSubmit} className="card p-6 space-y-4">
+            <h2 className="text-xl font-bold text-[#1E2336]">Write a Review</h2>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                Rating
+              </label>
+              <div className="flex items-center gap-1.5">
+                {[1, 2, 3, 4, 5].map((num) => (
+                  <button
+                    key={num}
+                    type="button"
+                    onClick={() => setReviewRating(num)}
+                    className="p-1"
+                  >
+                    <HiStar
+                      className={`w-6 h-6 ${
+                        num <= reviewRating ? "text-amber-500" : "text-gray-300"
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1.5">
+                Comment
+              </label>
+              <textarea
+                rows={3}
+                value={reviewComment}
+                onChange={(e) => setReviewComment(e.target.value)}
+                placeholder="Share your experience with this product..."
+                required
+                className="input-field text-sm"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={submittingReview}
+              className="btn-primary text-sm w-full"
+            >
+              {submittingReview ? "Submitting..." : "Submit Review"}
+            </button>
+          </form>
+        </div>
+
+        <div className="lg:col-span-7 space-y-4">
+          <h2 className="text-xl font-bold text-[#1E2336]">
+            Customer Reviews ({product.reviews?.length || 0})
+          </h2>
+          {(!product.reviews || product.reviews.length === 0) ? (
+            <div className="card p-6 text-sm text-gray-500">
+              No reviews yet. Be the first to review this product!
+            </div>
+          ) : (
+            product.reviews.map((rev) => (
+              <div key={rev._id} className="card p-5 space-y-2">
+                <div className="flex items-center justify-between">
+                  <p className="font-semibold text-[#1E2336] text-sm">
+                    {rev.userName}
+                  </p>
+                  <span className="text-xs text-gray-400">
+                    {new Date(rev.createdAt).toLocaleDateString()}
+                  </span>
+                </div>
+                <div className="flex items-center gap-0.5">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <HiStar
+                      key={n}
+                      className={`w-4 h-4 ${
+                        n <= rev.rating ? "text-amber-500" : "text-gray-300"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <p className="text-sm text-gray-600">{rev.comment}</p>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+
+      {/* Related Products */}
+      {product.related && product.related.length > 0 && (
+        <div className="mt-14 space-y-6">
+          <h2 className="text-2xl font-bold text-[#1E2336]">Related Products</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {product.related.map((rel, i) => (
+              <ProductCard key={rel._id} product={rel} index={i} />
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
