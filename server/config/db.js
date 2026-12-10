@@ -1,0 +1,109 @@
+import pg from "pg";
+import dotenv from "dotenv";
+
+dotenv.config();
+
+const { Pool, types } = pg;
+
+// Parse PostgreSQL NUMERIC/DECIMAL (OID 1700) as JavaScript float
+types.setTypeParser(1700, (val) => (val === null ? null : parseFloat(val)));
+
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: process.env.DATABASE_URL?.includes("sslmode=require")
+    ? { rejectUnauthorized: false }
+    : false,
+});
+
+export const initSchema = async () => {
+  await pool.query(`
+    CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+    CREATE TABLE IF NOT EXISTS users (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      name VARCHAR(255) NOT NULL,
+      email VARCHAR(255) UNIQUE NOT NULL,
+      password VARCHAR(255) NOT NULL,
+      role VARCHAR(20) NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin')),
+      phone VARCHAR(50) NOT NULL DEFAULT '',
+      address JSONB NOT NULL DEFAULT '{"street":"","city":"","state":"","zipCode":"","country":""}'::jsonb,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
+    CREATE TABLE IF NOT EXISTS products (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      title VARCHAR(255) NOT NULL,
+      description TEXT NOT NULL,
+      price NUMERIC(12, 2) NOT NULL CHECK (price >= 0),
+      category VARCHAR(50) NOT NULL CHECK (category IN ('Electronics', 'Clothing', 'Accessories', 'Home', 'Sports', 'Books')),
+      image TEXT NOT NULL,
+      stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
+      ratings NUMERIC(3, 2) NOT NULL DEFAULT 0 CHECK (ratings >= 0 AND ratings <= 5),
+      num_reviews INTEGER NOT NULL DEFAULT 0,
+      featured BOOLEAN NOT NULL DEFAULT FALSE,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_products_category ON products(category);
+    CREATE INDEX IF NOT EXISTS idx_products_price ON products(price);
+    CREATE INDEX IF NOT EXISTS idx_products_search
+      ON products USING GIN (to_tsvector('english', title || ' ' || description));
+
+    CREATE TABLE IF NOT EXISTS carts (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      user_id UUID UNIQUE NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
+    CREATE TABLE IF NOT EXISTS cart_items (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      cart_id UUID NOT NULL REFERENCES carts(id) ON DELETE CASCADE,
+      product_id UUID NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+      quantity INTEGER NOT NULL DEFAULT 1 CHECK (quantity >= 1),
+      UNIQUE (cart_id, product_id)
+    );
+
+    CREATE TABLE IF NOT EXISTS orders (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      shipping_address JSONB NOT NULL,
+      total_price NUMERIC(12, 2) NOT NULL,
+      payment_status VARCHAR(20) NOT NULL DEFAULT 'pending' CHECK (payment_status IN ('pending', 'paid', 'failed')),
+      order_status VARCHAR(20) NOT NULL DEFAULT 'processing' CHECK (order_status IN ('processing', 'shipped', 'delivered', 'cancelled')),
+      razorpay_order_id VARCHAR(255),
+      razorpay_payment_id VARCHAR(255),
+      razorpay_signature VARCHAR(255),
+      paid_at TIMESTAMPTZ,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+
+    CREATE TABLE IF NOT EXISTS order_items (
+      id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      order_id UUID NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+      product_id UUID REFERENCES products(id) ON DELETE SET NULL,
+      title VARCHAR(255) NOT NULL,
+      price NUMERIC(12, 2) NOT NULL,
+      image TEXT NOT NULL,
+      quantity INTEGER NOT NULL CHECK (quantity >= 1)
+    );
+  `);
+};
+
+const connectDB = async () => {
+  try {
+    const client = await pool.connect();
+    console.log(`PostgreSQL Connected: ${client.host || "database"}`);
+    client.release();
+    await initSchema();
+  } catch (error) {
+    console.error(`PostgreSQL Error: ${error.message}`);
+    process.exit(1);
+  }
+};
+
+export { pool };
+export default connectDB;
