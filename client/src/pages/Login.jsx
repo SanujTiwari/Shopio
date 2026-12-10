@@ -125,7 +125,7 @@ const Login = () => {
 
   const formFields = {
     header: "Welcome back",
-    subHeader: "Sign in to your NovaBuy account to continue shopping",
+    subHeader: "Sign in to your Shopio account to continue shopping",
     fields: [
       {
         label: "Email",
@@ -155,7 +155,7 @@ const Login = () => {
           <Ripple mainCircleSize={100} />
         </div>
         <div className="relative z-10 w-full h-[80vh]">
-          <TechOrbitDisplay iconsArray={iconsArray} text="NovaBuy" />
+          <TechOrbitDisplay iconsArray={iconsArray} text="Shopio" />
         </div>
       </div>
 

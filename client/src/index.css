@@ -10,27 +10,17 @@
   }
 
   :root {
-    --background: hsl(0, 0%, 100%);
-    --foreground: hsl(0, 0%, 0%);
-    --skeleton: hsl(0, 0%, 90%);
-    --border: hsl(220, 20%, 90%);
-    --btn-border: hsl(214deg, 31.8%, 91.4%);
-    --input: hsl(220, 20%, 90%);
-    --radius: 0.5rem;
-  }
-
-  .dark, :root {
-    --background: hsl(222, 94%, 5%);
-    --foreground: hsl(0, 0%, 100%);
-    --skeleton: hsl(218, 36%, 16%);
-    --border: hsl(220, 20%, 90%);
-    --btn-border: hsl(217deg, 32.6%, 17.5%);
-    --input: hsl(219, 63%, 16%);
-    --radius: 0.5rem;
+    --background: #ffffff;
+    --foreground: #111827;
+    --skeleton: #e5e7eb;
+    --border: #e5e7eb;
+    --btn-border: #e5e7eb;
+    --input: #f4f5f7;
+    --radius: 0.75rem;
   }
 
   body {
-    @apply bg-surface-950 text-surface-100 font-sans antialiased;
+    @apply bg-[#F8F9FB] text-[#111827] font-sans antialiased;
   }
 
   ::-webkit-scrollbar {
@@ -38,75 +28,75 @@
   }
 
   ::-webkit-scrollbar-track {
-    @apply bg-surface-900;
+    @apply bg-gray-100;
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply bg-surface-600 rounded-full;
+    @apply bg-gray-300 rounded-full;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-surface-500;
+    @apply bg-gray-400;
   }
 }
 
 @layer components {
   .glass {
-    @apply bg-surface-800/60 backdrop-blur-xl border border-surface-700/50;
+    @apply bg-white/95 backdrop-blur-xl border border-gray-100 shadow-sm;
   }
 
   .glass-light {
-    @apply bg-surface-800/30 backdrop-blur-md border border-surface-700/30;
+    @apply bg-white/80 backdrop-blur-md border border-gray-100;
   }
 
   .btn-primary {
-    @apply bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-500 hover:to-primary-400 
-           text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300 
-           shadow-lg shadow-primary-600/25 hover:shadow-primary-500/40 hover:-translate-y-0.5
+    @apply bg-[#F97316] hover:bg-[#EA580C]
+           text-white font-semibold px-6 py-3 rounded-full transition-all duration-300
+           shadow-md shadow-orange-500/20 hover:shadow-orange-500/35 hover:-translate-y-0.5
            active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0;
   }
 
   .btn-secondary {
-    @apply bg-surface-700/80 hover:bg-surface-600/80 text-surface-100 font-medium px-6 py-3 
-           rounded-xl transition-all duration-300 border border-surface-600/50 hover:border-surface-500/50
+    @apply bg-gray-100 hover:bg-gray-200 text-gray-800 font-medium px-6 py-3
+           rounded-full transition-all duration-300 border border-gray-200
            hover:-translate-y-0.5 active:translate-y-0;
   }
 
   .btn-danger {
-    @apply bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400
-           text-white font-semibold px-6 py-3 rounded-xl transition-all duration-300
-           shadow-lg shadow-red-600/25 hover:shadow-red-500/40;
+    @apply bg-red-500 hover:bg-red-600
+           text-white font-semibold px-6 py-3 rounded-full transition-all duration-300
+           shadow-md shadow-red-500/20;
   }
 
   .input-field {
-    @apply w-full bg-surface-800/80 border border-surface-600/50 rounded-xl px-4 py-3
-           text-surface-100 placeholder-surface-400 
-           focus:outline-none focus:border-primary-500/70 focus:ring-2 focus:ring-primary-500/20
-           transition-all duration-300;
+    @apply w-full bg-[#F4F5F7] border border-gray-200 rounded-xl px-4 py-3
+           text-gray-900 placeholder-gray-400
+           focus:outline-none focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-500/15
+           transition-all duration-200;
   }
 
   .card {
-    @apply glass rounded-2xl overflow-hidden transition-all duration-500;
+    @apply bg-white border border-gray-100 shadow-sm rounded-2xl overflow-hidden transition-all duration-300;
   }
 
   .card-hover {
-    @apply hover:border-primary-500/30 hover:shadow-lg hover:shadow-primary-500/10 hover:-translate-y-1;
+    @apply hover:border-orange-200 hover:shadow-lg hover:shadow-orange-500/5 hover:-translate-y-1;
   }
 
   .badge {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
   }
 
   .section-title {
-    @apply text-3xl md:text-4xl font-bold bg-gradient-to-r from-surface-100 to-surface-300 bg-clip-text text-transparent;
+    @apply text-2xl md:text-3xl font-bold text-[#111827];
   }
 
   .gradient-text {
-    @apply bg-gradient-to-r from-primary-400 via-accent-cyan to-primary-300 bg-clip-text text-transparent;
+    @apply text-[#F97316];
   }
 
   .skeleton {
-    @apply bg-surface-700/50 animate-pulse rounded-lg;
+    @apply bg-gray-200 animate-pulse rounded-lg;
   }
 
   .g-button {

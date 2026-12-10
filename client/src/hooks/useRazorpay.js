@@ -35,7 +35,7 @@ const useRazorpay = () => {
         key: import.meta.env.VITE_RAZORPAY_KEY_ID,
         amount: data.amount,
         currency: data.currency,
-        name: "NovaBuy",
+        name: "Shopio",
         description: "Order Payment",
         order_id: data.id,
         handler: async (response) => {

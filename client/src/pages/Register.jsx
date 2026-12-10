@@ -53,7 +53,7 @@ const Register = () => {
             <span className="text-white font-black text-xl">N</span>
           </div>
           <h1 className="text-3xl font-bold text-surface-100">Create Account</h1>
-          <p className="text-surface-400 mt-2">Join NovaBuy today</p>
+          <p className="text-surface-400 mt-2">Join Shopio today</p>
         </div>
 
         <form onSubmit={handleSubmit} className="card p-8 space-y-5">

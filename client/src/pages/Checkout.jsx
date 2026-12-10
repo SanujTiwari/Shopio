@@ -36,6 +36,29 @@ const Checkout = () => {
 
   const isAddressValid = address.street && address.city && address.state && address.zipCode && address.country;
 
+  const handleCashOnDelivery = async () => {
+    if (!isAddressValid) {
+      toast.error("Please fill in all address fields");
+      return;
+    }
+    if (items.length === 0) {
+      toast.error("Cart is empty");
+      return;
+    }
+    try {
+      await dispatch(
+        createOrder({
+          shippingAddress: address,
+        })
+      ).unwrap();
+      dispatch(resetCart());
+      toast.success("Order placed with Cash on Delivery!");
+      navigate("/orders");
+    } catch {
+      toast.error("Failed to place order");
+    }
+  };
+
   const handlePayment = async () => {
     if (!isAddressValid) {
       toast.error("Please fill in all address fields");
@@ -185,6 +208,16 @@ const Checkout = () => {
                   Pay with Razorpay
                 </>
               )}
+            </motion.button>
+
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={handleCashOnDelivery}
+              disabled={!isAddressValid || paymentLoading}
+              className="btn-secondary w-full flex items-center justify-center gap-2 py-3.5 text-sm"
+            >
+              Cash on Delivery (Place Order)
             </motion.button>
 
             <div className="flex items-center justify-center gap-2 text-xs text-surface-500">
