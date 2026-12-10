@@ -58,7 +58,7 @@ const ProductDetails = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <button
         onClick={() => navigate(-1)}
-        className="flex items-center gap-2 text-surface-400 hover:text-surface-100 mb-8 transition-colors"
+        className="flex items-center gap-2 text-gray-600 hover:text-[#1E2336] mb-8 transition-colors"
       >
         <HiArrowLeft className="w-5 h-5" />
         Back
@@ -85,8 +85,8 @@ const ProductDetails = () => {
           className="space-y-6"
         >
           <div>
-            <span className="badge bg-primary-500/20 text-primary-400 mb-3">{product.category}</span>
-            <h1 className="text-3xl md:text-4xl font-bold text-surface-100 mt-2">{product.title}</h1>
+            <span className="badge bg-orange-100 text-[#F97316] mb-3">{product.category}</span>
+            <h1 className="text-3xl md:text-4xl font-bold text-[#1E2336] mt-2">{product.title}</h1>
           </div>
 
           <div className="flex items-center gap-4">
@@ -94,16 +94,16 @@ const ProductDetails = () => {
               {Array.from({ length: 5 }).map((_, i) => (
                 <HiStar
                   key={i}
-                  className={`w-5 h-5 ${i < Math.floor(product.ratings) ? "text-accent-amber" : "text-surface-600"}`}
+                  className={`w-5 h-5 ${i < Math.floor(product.ratings) ? "text-amber-500" : "text-gray-400"}`}
                 />
               ))}
             </div>
-            <span className="text-surface-400 text-sm">
+            <span className="text-gray-600 text-sm">
               {product.ratings} ({product.numReviews} reviews)
             </span>
           </div>
 
-          <p className="text-surface-300 leading-relaxed">{product.description}</p>
+          <p className="text-gray-700 leading-relaxed">{product.description}</p>
 
           <div className="text-4xl font-bold gradient-text">
             ₹{product.price.toLocaleString()}
@@ -111,8 +111,8 @@ const ProductDetails = () => {
 
           <div className="card p-4 space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-surface-300">Availability</span>
-              <span className={product.stock > 0 ? "text-accent-cyan font-semibold" : "text-accent-pink font-semibold"}>
+              <span className="text-gray-700">Availability</span>
+              <span className={product.stock > 0 ? "text-emerald-600 font-semibold" : "text-red-500 font-semibold"}>
                 {product.stock > 0 ? `${product.stock} in stock` : "Out of Stock"}
               </span>
             </div>
@@ -120,20 +120,20 @@ const ProductDetails = () => {
             {product.stock > 0 && (
               <>
                 <div className="flex items-center justify-between">
-                  <span className="text-surface-300">Quantity</span>
+                  <span className="text-gray-700">Quantity</span>
                   <div className="flex items-center gap-3">
                     <motion.button
                       whileTap={{ scale: 0.85 }}
                       onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                      className="w-10 h-10 rounded-xl glass flex items-center justify-center text-surface-300 hover:text-white transition-all"
+                      className="w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-700 hover:text-[#1E2336] transition-all"
                     >
                       <HiMinus className="w-4 h-4" />
                     </motion.button>
-                    <span className="w-10 text-center text-lg font-semibold text-surface-100">{quantity}</span>
+                    <span className="w-10 text-center text-lg font-semibold text-[#1E2336]">{quantity}</span>
                     <motion.button
                       whileTap={{ scale: 0.85 }}
                       onClick={() => setQuantity(Math.min(product.stock, quantity + 1))}
-                      className="w-10 h-10 rounded-xl glass flex items-center justify-center text-surface-300 hover:text-white transition-all"
+                      className="w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-700 hover:text-[#1E2336] transition-all"
                     >
                       <HiPlus className="w-4 h-4" />
                     </motion.button>

@@ -32,9 +32,9 @@ const OrderHistory = () => {
 
       {orders.length === 0 ? (
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-20">
-          <HiShoppingBag className="w-16 h-16 text-surface-600 mx-auto mb-4" />
-          <h2 className="text-xl font-bold text-surface-300">No orders yet</h2>
-          <p className="text-surface-500 mt-2">Your order history will appear here</p>
+          <HiShoppingBag className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+          <h2 className="text-xl font-bold text-gray-700">No orders yet</h2>
+          <p className="text-gray-500 mt-2">Your order history will appear here</p>
         </motion.div>
       ) : (
         <div className="space-y-4">
@@ -48,8 +48,8 @@ const OrderHistory = () => {
             >
               <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
                 <div>
-                  <p className="text-xs text-surface-500 font-mono">#{order._id.slice(-8).toUpperCase()}</p>
-                  <p className="text-sm text-surface-400 mt-0.5">
+                  <p className="text-xs text-gray-500 font-mono">#{order._id.slice(-8).toUpperCase()}</p>
+                  <p className="text-sm text-gray-600 mt-0.5">
                     {new Date(order.createdAt).toLocaleDateString("en-IN", {
                       year: "numeric", month: "long", day: "numeric",
                     })}
@@ -74,8 +74,8 @@ const OrderHistory = () => {
                       className="w-12 h-12 rounded-lg object-cover"
                     />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm text-surface-200 truncate">{item.title}</p>
-                      <p className="text-xs text-surface-500">
+                      <p className="text-sm text-gray-800 truncate">{item.title}</p>
+                      <p className="text-xs text-gray-500">
                         ₹{item.price?.toLocaleString()} × {item.quantity}
                       </p>
                     </div>
@@ -83,8 +83,8 @@ const OrderHistory = () => {
                 ))}
               </div>
 
-              <div className="flex items-center justify-between pt-3 border-t border-surface-700/50">
-                <span className="text-sm text-surface-400">Total</span>
+              <div className="flex items-center justify-between pt-3 border-t border-gray-200">
+                <span className="text-sm text-gray-600">Total</span>
                 <span className="text-lg font-bold gradient-text">
                   ₹{order.totalPrice?.toLocaleString()}
                 </span>

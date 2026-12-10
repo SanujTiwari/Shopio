@@ -52,8 +52,8 @@ const Dashboard = () => {
             <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${s.color} flex items-center justify-center mb-4`}>
               <s.icon className="w-6 h-6 text-white" />
             </div>
-            <p className="text-2xl font-bold text-surface-100">{s.value}</p>
-            <p className="text-sm text-surface-400 mt-1">{s.label}</p>
+            <p className="text-2xl font-bold text-[#1E2336]">{s.value}</p>
+            <p className="text-sm text-gray-600 mt-1">{s.label}</p>
           </motion.div>
         ))}
       </div>
@@ -65,8 +65,8 @@ const Dashboard = () => {
         className="card p-6"
       >
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-bold text-surface-100">Recent Orders</h2>
-          <Link to="/admin/orders" className="text-sm text-primary-400 hover:text-primary-300 transition-colors">
+          <h2 className="text-lg font-bold text-[#1E2336]">Recent Orders</h2>
+          <Link to="/admin/orders" className="text-sm text-[#F97316] hover:text-[#EA580C] transition-colors">
             View All
           </Link>
         </div>

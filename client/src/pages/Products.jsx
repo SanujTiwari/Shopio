@@ -59,7 +59,7 @@ const Products = () => {
         >
           {filters.category || "All Products"}
         </motion.h1>
-        <p className="text-surface-400">
+        <p className="text-gray-600">
           {total} product{total !== 1 ? "s" : ""} found
         </p>
       </div>
@@ -67,7 +67,7 @@ const Products = () => {
       <div className="flex flex-col md:flex-row gap-4 mb-8 items-start">
         <form onSubmit={handleSearch} className="flex-1 w-full">
           <div className="relative">
-            <HiMagnifyingGlass className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" />
+            <HiMagnifyingGlass className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-600" />
             <input
               type="text"
               value={searchInput}
@@ -113,7 +113,7 @@ const Products = () => {
               animate={{ opacity: 1 }}
               className="text-center py-20"
             >
-              <p className="text-surface-400 text-lg mb-4">No products found</p>
+              <p className="text-gray-600 text-lg mb-4">No products found</p>
               <button
                 onClick={() => setFilters({ search: "", category: "", sort: "newest", minPrice: "", maxPrice: "", page: 1 })}
                 className="btn-secondary"

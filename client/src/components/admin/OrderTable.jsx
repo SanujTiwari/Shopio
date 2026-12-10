@@ -8,15 +8,15 @@ const OrderTable = ({ orders, onStatusChange, showUser = true }) => {
     <div className="overflow-x-auto">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-surface-700/50">
-            <th className="text-left py-3 px-4 font-semibold text-surface-300">Order ID</th>
-            {showUser && <th className="text-left py-3 px-4 font-semibold text-surface-300">Customer</th>}
-            <th className="text-left py-3 px-4 font-semibold text-surface-300">Items</th>
-            <th className="text-left py-3 px-4 font-semibold text-surface-300">Total</th>
-            <th className="text-left py-3 px-4 font-semibold text-surface-300">Payment</th>
-            <th className="text-left py-3 px-4 font-semibold text-surface-300">Status</th>
-            <th className="text-left py-3 px-4 font-semibold text-surface-300">Date</th>
-            {onStatusChange && <th className="text-left py-3 px-4 font-semibold text-surface-300">Action</th>}
+          <tr className="border-b border-gray-200">
+            <th className="text-left py-3 px-4 font-semibold text-gray-700">Order ID</th>
+            {showUser && <th className="text-left py-3 px-4 font-semibold text-gray-700">Customer</th>}
+            <th className="text-left py-3 px-4 font-semibold text-gray-700">Items</th>
+            <th className="text-left py-3 px-4 font-semibold text-gray-700">Total</th>
+            <th className="text-left py-3 px-4 font-semibold text-gray-700">Payment</th>
+            <th className="text-left py-3 px-4 font-semibold text-gray-700">Status</th>
+            <th className="text-left py-3 px-4 font-semibold text-gray-700">Date</th>
+            {onStatusChange && <th className="text-left py-3 px-4 font-semibold text-gray-700">Action</th>}
           </tr>
         </thead>
         <tbody>
@@ -26,19 +26,19 @@ const OrderTable = ({ orders, onStatusChange, showUser = true }) => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: idx * 0.03 }}
-              className="border-b border-surface-800/50 hover:bg-surface-800/30 transition-colors"
+              className="border-b border-gray-100 hover:bg-gray-50 transition-colors"
             >
-              <td className="py-3 px-4 font-mono text-xs text-surface-400">
+              <td className="py-3 px-4 font-mono text-xs text-gray-600">
                 {order._id.slice(-8)}
               </td>
               {showUser && (
                 <td className="py-3 px-4">
-                  <p className="font-medium text-surface-200">{order.user?.name}</p>
-                  <p className="text-xs text-surface-500">{order.user?.email}</p>
+                  <p className="font-medium text-gray-800">{order.user?.name}</p>
+                  <p className="text-xs text-gray-500">{order.user?.email}</p>
                 </td>
               )}
-              <td className="py-3 px-4 text-surface-300">{order.items?.length} items</td>
-              <td className="py-3 px-4 font-semibold text-surface-100">
+              <td className="py-3 px-4 text-gray-700">{order.items?.length} items</td>
+              <td className="py-3 px-4 font-semibold text-[#1E2336]">
                 ₹{order.totalPrice?.toLocaleString()}
               </td>
               <td className="py-3 px-4">
@@ -51,7 +51,7 @@ const OrderTable = ({ orders, onStatusChange, showUser = true }) => {
                   {order.orderStatus}
                 </span>
               </td>
-              <td className="py-3 px-4 text-surface-400 text-xs">
+              <td className="py-3 px-4 text-gray-600 text-xs">
                 {new Date(order.createdAt).toLocaleDateString()}
               </td>
               {onStatusChange && (
@@ -73,7 +73,7 @@ const OrderTable = ({ orders, onStatusChange, showUser = true }) => {
       </table>
 
       {orders.length === 0 && (
-        <p className="text-center py-10 text-surface-500">No orders found</p>
+        <p className="text-center py-10 text-gray-500">No orders found</p>
       )}
     </div>
   );

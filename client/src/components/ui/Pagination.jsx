@@ -26,14 +26,14 @@ const Pagination = ({ page, pages, onPageChange }) => {
         whileTap={{ scale: 0.95 }}
         onClick={() => onPageChange(page - 1)}
         disabled={page === 1}
-        className="p-2 rounded-xl glass text-surface-300 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+        className="p-2 rounded-xl glass text-gray-700 hover:text-[#1E2336] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
       >
         <HiChevronLeft className="w-5 h-5" />
       </motion.button>
 
       {getPageNumbers().map((num, idx) =>
         num === "..." ? (
-          <span key={`dots-${idx}`} className="px-2 text-surface-500">...</span>
+          <span key={`dots-${idx}`} className="px-2 text-gray-500">...</span>
         ) : (
           <motion.button
             key={num}
@@ -43,7 +43,7 @@ const Pagination = ({ page, pages, onPageChange }) => {
             className={`w-10 h-10 rounded-xl font-medium transition-all ${
               page === num
                 ? "bg-primary-600 text-white shadow-lg shadow-primary-600/30"
-                : "glass text-surface-300 hover:text-white"
+                : "glass text-gray-700 hover:text-[#1E2336]"
             }`}
           >
             {num}
@@ -56,7 +56,7 @@ const Pagination = ({ page, pages, onPageChange }) => {
         whileTap={{ scale: 0.95 }}
         onClick={() => onPageChange(page + 1)}
         disabled={page === pages}
-        className="p-2 rounded-xl glass text-surface-300 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+        className="p-2 rounded-xl glass text-gray-700 hover:text-[#1E2336] disabled:opacity-30 disabled:cursor-not-allowed transition-all"
       >
         <HiChevronRight className="w-5 h-5" />
       </motion.button>

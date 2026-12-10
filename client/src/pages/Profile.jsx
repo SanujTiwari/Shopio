@@ -71,10 +71,10 @@ const Profile = () => {
               <span className="text-white text-2xl font-bold">{user?.name?.[0]?.toUpperCase()}</span>
             </div>
             <div>
-              <h2 className="text-xl font-bold text-surface-100">{profile?.name || user?.name}</h2>
-              <p className="text-surface-400">{profile?.email || user?.email}</p>
+              <h2 className="text-xl font-bold text-[#1E2336]">{profile?.name || user?.name}</h2>
+              <p className="text-gray-600">{profile?.email || user?.email}</p>
               {user?.role === "admin" && (
-                <span className="badge bg-primary-500/20 text-primary-400 mt-1">Admin</span>
+                <span className="badge bg-orange-100 text-[#F97316] mt-1">Admin</span>
               )}
             </div>
           </div>
@@ -91,31 +91,31 @@ const Profile = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-surface-300 mb-1.5">Name</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">Name</label>
                 <input name="name" value={form.name} onChange={handleChange} className="input-field" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-surface-300 mb-1.5">Phone</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">Phone</label>
                 <input name="phone" value={form.phone} onChange={handleChange} className="input-field" />
               </div>
               <div className="md:col-span-2">
-                <label className="block text-sm font-medium text-surface-300 mb-1.5">Street</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">Street</label>
                 <input name="street" value={form.street} onChange={handleChange} className="input-field" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-surface-300 mb-1.5">City</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">City</label>
                 <input name="city" value={form.city} onChange={handleChange} className="input-field" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-surface-300 mb-1.5">State</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">State</label>
                 <input name="state" value={form.state} onChange={handleChange} className="input-field" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-surface-300 mb-1.5">ZIP Code</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">ZIP Code</label>
                 <input name="zipCode" value={form.zipCode} onChange={handleChange} className="input-field" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-surface-300 mb-1.5">Country</label>
+                <label className="block text-sm font-medium text-gray-700 mb-1.5">Country</label>
                 <input name="country" value={form.country} onChange={handleChange} className="input-field" />
               </div>
             </div>
@@ -127,18 +127,18 @@ const Profile = () => {
           <div className="space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <p className="text-xs font-medium text-surface-500 uppercase tracking-wider">Phone</p>
-                <p className="text-surface-200 mt-1">{profile?.phone || "Not set"}</p>
+                <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</p>
+                <p className="text-gray-800 mt-1">{profile?.phone || "Not set"}</p>
               </div>
               <div>
-                <p className="text-xs font-medium text-surface-500 uppercase tracking-wider">Member Since</p>
-                <p className="text-surface-200 mt-1">{profile?.createdAt ? new Date(profile.createdAt).toLocaleDateString() : "—"}</p>
+                <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Member Since</p>
+                <p className="text-gray-800 mt-1">{profile?.createdAt ? new Date(profile.createdAt).toLocaleDateString() : "—"}</p>
               </div>
             </div>
             {profile?.address?.street && (
               <div>
-                <p className="text-xs font-medium text-surface-500 uppercase tracking-wider">Address</p>
-                <p className="text-surface-200 mt-1">
+                <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">Address</p>
+                <p className="text-gray-800 mt-1">
                   {[profile.address.street, profile.address.city, profile.address.state, profile.address.zipCode, profile.address.country]
                     .filter(Boolean)
                     .join(", ")}

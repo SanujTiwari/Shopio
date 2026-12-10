@@ -174,6 +174,15 @@ const Navbar = () => {
 
           {/* Right Action Icons */}
           <div className="hidden md:flex items-center gap-2.5">
+            {user?.role === "admin" && (
+              <Link
+                to="/admin/products"
+                className="bg-[#FFF4ED] hover:bg-[#FFE4D4] text-[#F97316] text-xs font-bold px-3.5 py-2 rounded-full border border-orange-200 transition-colors whitespace-nowrap"
+              >
+                Admin Panel
+              </Link>
+            )}
+
             <Link
               to="/notifications"
               title="Notifications"
@@ -260,12 +269,20 @@ const Navbar = () => {
                         My Orders
                       </Link>
                       {user.role === "admin" && (
-                        <Link
-                          to="/admin"
-                          className="block px-3 py-2 text-sm font-medium text-orange-600 hover:bg-orange-50 rounded-xl transition-colors"
-                        >
-                          Admin Dashboard
-                        </Link>
+                        <>
+                          <Link
+                            to="/admin"
+                            className="block px-3 py-2 text-sm font-medium text-orange-600 hover:bg-orange-50 rounded-xl transition-colors"
+                          >
+                            Admin Dashboard
+                          </Link>
+                          <Link
+                            to="/admin/products"
+                            className="block px-3 py-2 text-sm font-medium text-orange-600 hover:bg-orange-50 rounded-xl transition-colors"
+                          >
+                            Manage Items
+                          </Link>
+                        </>
                       )}
                       <button
                         onClick={handleLogout}

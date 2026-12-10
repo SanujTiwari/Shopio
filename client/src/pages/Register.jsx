@@ -52,39 +52,39 @@ const Register = () => {
           <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary-500 to-accent-cyan flex items-center justify-center mx-auto mb-4">
             <span className="text-white font-black text-xl">N</span>
           </div>
-          <h1 className="text-3xl font-bold text-surface-100">Create Account</h1>
-          <p className="text-surface-400 mt-2">Join Shopio today</p>
+          <h1 className="text-3xl font-bold text-[#1E2336]">Create Account</h1>
+          <p className="text-gray-600 mt-2">Join Shopio today</p>
         </div>
 
         <form onSubmit={handleSubmit} className="card p-8 space-y-5">
           <div>
-            <label className="block text-sm font-medium text-surface-300 mb-1.5">Full Name</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">Full Name</label>
             <div className="relative">
-              <HiUser className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-500" />
+              <HiUser className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
               <input name="name" value={form.name} onChange={handleChange} className="input-field pl-11" placeholder="John Doe" required />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-surface-300 mb-1.5">Email</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
             <div className="relative">
-              <HiEnvelope className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-500" />
+              <HiEnvelope className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
               <input type="email" name="email" value={form.email} onChange={handleChange} className="input-field pl-11" placeholder="you@example.com" required />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-surface-300 mb-1.5">Password</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
             <div className="relative">
-              <HiLockClosed className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-500" />
+              <HiLockClosed className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
               <input type="password" name="password" value={form.password} onChange={handleChange} className="input-field pl-11" placeholder="••••••••" required />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-surface-300 mb-1.5">Confirm Password</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1.5">Confirm Password</label>
             <div className="relative">
-              <HiLockClosed className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-500" />
+              <HiLockClosed className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500" />
               <input type="password" name="confirmPassword" value={form.confirmPassword} onChange={handleChange} className="input-field pl-11" placeholder="••••••••" required />
             </div>
           </div>
@@ -99,9 +99,9 @@ const Register = () => {
             {loading ? "Creating account..." : "Create Account"}
           </motion.button>
 
-          <p className="text-center text-sm text-surface-400">
+          <p className="text-center text-sm text-gray-600">
             Already have an account?{" "}
-            <Link to="/login" className="text-primary-400 hover:text-primary-300 font-medium transition-colors">
+            <Link to="/login" className="text-[#F97316] hover:text-[#EA580C] font-medium transition-colors">
               Sign in
             </Link>
           </p>

@@ -26,9 +26,9 @@ const Cart = () => {
   if (!user) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-        <HiShoppingBag className="w-16 h-16 text-surface-600 mx-auto mb-4" />
-        <h2 className="text-2xl font-bold text-surface-200 mb-2">Please sign in</h2>
-        <p className="text-surface-400 mb-6">Login to view your cart</p>
+        <HiShoppingBag className="w-16 h-16 text-gray-400 mx-auto mb-4" />
+        <h2 className="text-2xl font-bold text-gray-800 mb-2">Please sign in</h2>
+        <p className="text-gray-600 mb-6">Login to view your cart</p>
         <Link to="/login" className="btn-primary">Sign In</Link>
       </div>
     );
@@ -38,9 +38,9 @@ const Cart = () => {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
         <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
-          <HiShoppingBag className="w-20 h-20 text-surface-600 mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-surface-200 mb-2">Your cart is empty</h2>
-          <p className="text-surface-400 mb-6">Add some items to get started</p>
+          <HiShoppingBag className="w-20 h-20 text-gray-400 mx-auto mb-4" />
+          <h2 className="text-2xl font-bold text-gray-800 mb-2">Your cart is empty</h2>
+          <p className="text-gray-600 mb-6">Add some items to get started</p>
           <Link to="/products" className="btn-primary inline-flex items-center gap-2">
             Continue Shopping <HiArrowRight className="w-4 h-4" />
           </Link>
@@ -57,7 +57,7 @@ const Cart = () => {
         </motion.h1>
         <button
           onClick={() => dispatch(clearCart())}
-          className="text-sm text-surface-400 hover:text-accent-pink flex items-center gap-1 transition-colors"
+          className="text-sm text-gray-600 hover:text-red-500 flex items-center gap-1 transition-colors"
         >
           <HiTrash className="w-4 h-4" /> Clear All
         </button>
@@ -78,25 +78,25 @@ const Cart = () => {
             animate={{ opacity: 1, y: 0 }}
             className="card p-6 sticky top-28 space-y-4"
           >
-            <h3 className="text-lg font-bold text-surface-100">Order Summary</h3>
+            <h3 className="text-lg font-bold text-[#1E2336]">Order Summary</h3>
 
             <div className="space-y-3 text-sm">
-              <div className="flex justify-between text-surface-300">
+              <div className="flex justify-between text-gray-700">
                 <span>Subtotal ({items.length} items)</span>
                 <span>₹{subtotal.toLocaleString()}</span>
               </div>
-              <div className="flex justify-between text-surface-300">
+              <div className="flex justify-between text-gray-700">
                 <span>Shipping</span>
-                <span className={shipping === 0 ? "text-accent-cyan" : ""}>
+                <span className={shipping === 0 ? "text-emerald-600" : ""}>
                   {shipping === 0 ? "FREE" : `₹${shipping}`}
                 </span>
               </div>
               {shipping > 0 && (
-                <p className="text-xs text-surface-500">
+                <p className="text-xs text-gray-500">
                   Free shipping on orders over ₹999
                 </p>
               )}
-              <div className="border-t border-surface-700/50 pt-3 flex justify-between text-lg font-bold text-surface-100">
+              <div className="border-t border-gray-200 pt-3 flex justify-between text-lg font-bold text-[#1E2336]">
                 <span>Total</span>
                 <span className="gradient-text">₹{total.toLocaleString()}</span>
               </div>
@@ -113,7 +113,7 @@ const Cart = () => {
 
             <Link
               to="/products"
-              className="block text-center text-sm text-surface-400 hover:text-primary-400 transition-colors"
+              className="block text-center text-sm text-gray-600 hover:text-[#F97316] transition-colors"
             >
               Continue Shopping
             </Link>

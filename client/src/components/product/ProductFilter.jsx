@@ -48,14 +48,14 @@ const ProductFilter = ({
       >
         <div className="flex items-center justify-between mb-6 lg:hidden">
           <h3 className="text-lg font-semibold">Filters</h3>
-          <button onClick={onToggle} className="p-1 hover:text-primary-400">
+          <button onClick={onToggle} className="p-1 hover:text-[#F97316]">
             <HiXMark className="w-6 h-6" />
           </button>
         </div>
 
         <div className="space-y-8">
           <div>
-            <h4 className="text-sm font-semibold text-surface-300 uppercase tracking-wider mb-3">
+            <h4 className="text-sm font-semibold text-gray-700 uppercase tracking-wider mb-3">
               Category
             </h4>
             <div className="space-y-1.5">
@@ -67,8 +67,8 @@ const ProductFilter = ({
                   onClick={() => handleCategoryChange(cat)}
                   className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-all ${
                     filters.category === cat
-                      ? "bg-primary-600/20 text-primary-400 border border-primary-500/30"
-                      : "text-surface-300 hover:text-surface-100 hover:bg-surface-700/50"
+                      ? "bg-primary-600/20 text-[#F97316] border border-primary-500/30"
+                      : "text-gray-700 hover:text-[#1E2336] hover:bg-surface-700/50"
                   }`}
                 >
                   {cat}
@@ -78,7 +78,7 @@ const ProductFilter = ({
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-surface-300 uppercase tracking-wider mb-3">
+            <h4 className="text-sm font-semibold text-gray-700 uppercase tracking-wider mb-3">
               Price Range
             </h4>
             <div className="flex gap-2">
@@ -100,7 +100,7 @@ const ProductFilter = ({
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-surface-300 uppercase tracking-wider mb-3">
+            <h4 className="text-sm font-semibold text-gray-700 uppercase tracking-wider mb-3">
               Sort By
             </h4>
             <div className="space-y-1.5">
@@ -112,8 +112,8 @@ const ProductFilter = ({
                   onClick={() => handleSortChange(opt.value)}
                   className={`w-full text-left px-3 py-2 rounded-lg text-sm transition-all ${
                     filters.sort === opt.value
-                      ? "bg-primary-600/20 text-primary-400 border border-primary-500/30"
-                      : "text-surface-300 hover:text-surface-100 hover:bg-surface-700/50"
+                      ? "bg-primary-600/20 text-[#F97316] border border-primary-500/30"
+                      : "text-gray-700 hover:text-[#1E2336] hover:bg-surface-700/50"
                   }`}
                 >
                   {opt.label}
@@ -128,7 +128,7 @@ const ProductFilter = ({
               animate={{ opacity: 1 }}
               whileTap={{ scale: 0.95 }}
               onClick={handleClearFilters}
-              className="w-full btn-secondary text-sm py-2 text-accent-pink"
+              className="w-full btn-secondary text-sm py-2 text-red-500"
             >
               Clear All Filters
             </motion.button>

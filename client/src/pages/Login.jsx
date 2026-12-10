@@ -147,11 +147,10 @@ const Login = () => {
   };
 
   return (
-    <section className="flex max-lg:justify-center -mt-20 md:-mt-24 min-h-screen">
+    <section className="flex max-lg:justify-center min-h-[calc(100vh-74px)]">
       {/* Left Side — Orbit Animation */}
-      <div className="hidden lg:flex flex-col justify-center items-center w-1/2 relative overflow-hidden bg-surface-950">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-950/60 via-surface-950 to-surface-900" />
-        <div className="absolute inset-0 opacity-30">
+      <div className="hidden lg:flex flex-col justify-center items-center w-1/2 relative overflow-hidden bg-gradient-to-br from-[#FFF0E6] via-[#F7F2FA] to-[#E6ECFF]">
+        <div className="absolute inset-0 opacity-35">
           <Ripple mainCircleSize={100} />
         </div>
         <div className="relative z-10 w-full h-[80vh]">
@@ -160,7 +159,7 @@ const Login = () => {
       </div>
 
       {/* Right Side — Form */}
-      <div className="w-full lg:w-1/2 flex flex-col justify-center items-center px-6 lg:px-16 bg-surface-900">
+      <div className="w-full lg:w-1/2 flex flex-col justify-center items-center px-6 lg:px-16 bg-[#F8F9FB]">
         <div className="w-full max-w-md">
           <AnimatedForm
             {...formFields}
@@ -173,14 +172,14 @@ const Login = () => {
           <div className="mt-8">
             <div className="relative flex items-center py-5">
               <div className="flex-grow border-t border-surface-700"></div>
-              <span className="flex-shrink-0 mx-4 text-surface-500 text-xs">Quick Login Demo</span>
+              <span className="flex-shrink-0 mx-4 text-gray-500 text-xs">Quick Login Demo</span>
               <div className="flex-grow border-t border-surface-700"></div>
             </div>
             
             <div className="flex gap-4 w-full">
               <button 
                 onClick={() => handleQuickLogin('admin')}
-                className="flex-1 py-2.5 px-4 rounded-md border border-primary-500/30 bg-primary-500/10 text-primary-400 font-medium text-sm hover:bg-primary-500/20 transition-all shadow-[0_0_15px_rgba(59,130,246,0.1)] hover:shadow-[0_0_20px_rgba(59,130,246,0.2)]"
+                className="flex-1 py-2.5 px-4 rounded-md border border-primary-500/30 bg-primary-500/10 text-[#F97316] font-medium text-sm hover:bg-orange-100 transition-all shadow-[0_0_15px_rgba(59,130,246,0.1)] hover:shadow-[0_0_20px_rgba(59,130,246,0.2)]"
                 type="button"
                 disabled={loading}
               >

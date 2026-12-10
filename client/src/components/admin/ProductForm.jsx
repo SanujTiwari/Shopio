@@ -54,44 +54,60 @@ const ProductForm = ({ product, onSubmit, onCancel, loading }) => {
       onSubmit={handleSubmit}
       className="card p-6 space-y-5"
     >
-      <h3 className="text-xl font-bold text-surface-100">
+      <h3 className="text-xl font-bold text-[#1E2336]">
         {product ? "Edit Product" : "Add New Product"}
       </h3>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-surface-300 mb-1.5">Title</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1.5">Title</label>
           <input name="title" value={form.title} onChange={handleChange} required className="input-field" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-surface-300 mb-1.5">Category</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1.5">Category</label>
           <select name="category" value={form.category} onChange={handleChange} className="input-field">
             {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
         </div>
         <div>
-          <label className="block text-sm font-medium text-surface-300 mb-1.5">Price (₹)</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1.5">Price (₹)</label>
           <input name="price" type="number" value={form.price} onChange={handleChange} required min="0" className="input-field" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-surface-300 mb-1.5">Stock</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1.5">Stock</label>
           <input name="stock" type="number" value={form.stock} onChange={handleChange} required min="0" className="input-field" />
         </div>
         <div className="md:col-span-2">
-          <label className="block text-sm font-medium text-surface-300 mb-1.5">Image URL</label>
-          <input name="image" value={form.image} onChange={handleChange} required className="input-field" />
+          <label className="block text-sm font-medium text-gray-700 mb-1.5">Image URL</label>
+          <div className="flex items-center gap-3">
+            <input
+              name="image"
+              value={form.image}
+              onChange={handleChange}
+              placeholder="https://images.unsplash.com/..."
+              required
+              className="input-field flex-1"
+            />
+            {form.image && (
+              <img
+                src={form.image}
+                alt="Preview"
+                className="w-12 h-12 rounded-xl object-cover border border-gray-200 shrink-0"
+              />
+            )}
+          </div>
         </div>
         <div className="md:col-span-2">
-          <label className="block text-sm font-medium text-surface-300 mb-1.5">Description</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1.5">Description</label>
           <textarea name="description" value={form.description} onChange={handleChange} required rows={3} className="input-field resize-none" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-surface-300 mb-1.5">Ratings</label>
+          <label className="block text-sm font-medium text-gray-700 mb-1.5">Ratings</label>
           <input name="ratings" type="number" value={form.ratings} onChange={handleChange} min="0" max="5" step="0.1" className="input-field" />
         </div>
         <div className="flex items-center gap-3 pt-6">
-          <input type="checkbox" name="featured" checked={form.featured} onChange={handleChange} id="featured" className="w-4 h-4 rounded border-surface-600 text-primary-600 focus:ring-primary-500" />
-          <label htmlFor="featured" className="text-sm font-medium text-surface-300">Featured Product</label>
+          <input type="checkbox" name="featured" checked={form.featured} onChange={handleChange} id="featured" className="w-4 h-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500" />
+          <label htmlFor="featured" className="text-sm font-medium text-gray-700">Featured Product</label>
         </div>
       </div>
 

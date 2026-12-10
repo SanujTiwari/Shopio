@@ -35,10 +35,10 @@ const CartItem = ({ item, index }) => {
       </div>
 
       <div className="flex-1 min-w-0">
-        <h3 className="font-semibold text-surface-100 truncate">
+        <h3 className="font-semibold text-[#1E2336] truncate">
           {item.product.title}
         </h3>
-        <p className="text-sm text-primary-400 font-medium mt-1">
+        <p className="text-sm text-[#F97316] font-medium mt-1">
           ₹{item.product.price?.toLocaleString()}
         </p>
 
@@ -47,32 +47,32 @@ const CartItem = ({ item, index }) => {
             <motion.button
               whileTap={{ scale: 0.85 }}
               onClick={() => handleQuantityChange(item.quantity - 1)}
-              className="w-8 h-8 rounded-lg glass flex items-center justify-center text-surface-300 hover:text-white hover:border-primary-500/50 transition-all"
+              className="w-8 h-8 rounded-lg glass flex items-center justify-center text-gray-700 hover:text-[#1E2336] hover:border-primary-500/50 transition-all"
             >
               <HiMinus className="w-4 h-4" />
             </motion.button>
-            <span className="w-8 text-center font-semibold text-surface-100">
+            <span className="w-8 text-center font-semibold text-[#1E2336]">
               {item.quantity}
             </span>
             <motion.button
               whileTap={{ scale: 0.85 }}
               onClick={() => handleQuantityChange(item.quantity + 1)}
               disabled={item.quantity >= (item.product.stock || 99)}
-              className="w-8 h-8 rounded-lg glass flex items-center justify-center text-surface-300 hover:text-white hover:border-primary-500/50 transition-all disabled:opacity-30"
+              className="w-8 h-8 rounded-lg glass flex items-center justify-center text-gray-700 hover:text-[#1E2336] hover:border-primary-500/50 transition-all disabled:opacity-30"
             >
               <HiPlus className="w-4 h-4" />
             </motion.button>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="font-bold text-surface-100">
+            <span className="font-bold text-[#1E2336]">
               ₹{(item.product.price * item.quantity).toLocaleString()}
             </span>
             <motion.button
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={handleRemove}
-              className="p-2 rounded-lg text-surface-400 hover:text-accent-pink hover:bg-red-500/10 transition-all"
+              className="p-2 rounded-lg text-gray-600 hover:text-red-500 hover:bg-red-500/10 transition-all"
             >
               <HiTrash className="w-4 h-4" />
             </motion.button>
