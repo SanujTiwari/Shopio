@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import Products from "./pages/Products";
 import ProductDetails from "./pages/ProductDetails";
 import Categories from "./pages/Categories";
+import CategoryPage from "./pages/CategoryPage";
 import Deals from "./pages/Deals";
 import NewArrivals from "./pages/NewArrivals";
 import Wishlist from "./pages/Wishlist";
@@ -42,6 +43,7 @@ const App = () => {
           <Route path="/products" element={<Products />} />
           <Route path="/products/:id" element={<ProductDetails />} />
           <Route path="/categories" element={<Categories />} />
+          <Route path="/category/:slug" element={<CategoryPage />} />
           <Route path="/deals" element={<Deals />} />
           <Route path="/new-arrivals" element={<NewArrivals />} />
           <Route path="/wishlist" element={<Wishlist />} />

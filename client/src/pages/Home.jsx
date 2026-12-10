@@ -3,17 +3,6 @@ import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { motion } from "framer-motion";
 import {
-  Smartphone,
-  Monitor,
-  Shirt,
-  Palette,
-  Gamepad2,
-  Gem,
-  Sparkles,
-  Baby,
-  Lamp,
-  Dumbbell,
-  PawPrint,
   ArrowRight,
   Truck,
   ShieldCheck,
@@ -21,22 +10,9 @@ import {
   Tag,
 } from "lucide-react";
 import { fetchFeatured } from "../redux/slices/productSlice";
+import { SIDEBAR_CATEGORIES } from "../utils/categoriesData";
 import ProductCard from "../components/product/ProductCard";
 import { ProductCardSkeleton } from "../components/ui/Skeleton";
-
-const SIDEBAR_CATEGORIES = [
-  { name: "Electronics", icon: Smartphone, query: "/products?category=Electronics" },
-  { name: "Computers", icon: Monitor, query: "/products?category=Electronics" },
-  { name: "Clothes", icon: Shirt, query: "/products?category=Clothing" },
-  { name: "Arts & Crafts", icon: Palette, query: "/products?category=Home" },
-  { name: "Toys & Games", icon: Gamepad2, query: "/products?category=Electronics" },
-  { name: "Jewelry", icon: Gem, query: "/products?category=Accessories" },
-  { name: "Beauty & Care", icon: Sparkles, query: "/products?category=Accessories" },
-  { name: "Mother & Kids", icon: Baby, query: "/products?category=Clothing" },
-  { name: "Home Design", icon: Lamp, query: "/products?category=Home" },
-  { name: "Sports", icon: Dumbbell, query: "/products?category=Sports" },
-  { name: "Pet Supplies", icon: PawPrint, query: "/products?category=Accessories" },
-];
 
 const POPULAR_CATEGORIES = [
   {
@@ -46,7 +22,7 @@ const POPULAR_CATEGORIES = [
     badgeClass: "bg-[#F97316] text-white",
     bgClass: "bg-[#F3F6FB]",
     image: "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=500&q=85",
-    to: "/products?category=Home",
+    to: "/category/household-goods",
   },
   {
     title: "Game controllers",
@@ -55,7 +31,7 @@ const POPULAR_CATEGORIES = [
     badgeClass: "bg-[#8B5CF6] text-white",
     bgClass: "bg-[#FCF3F9]",
     image: "https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=500&q=85",
-    to: "/products?category=Electronics",
+    to: "/category/game-controllers",
   },
   {
     title: "Accessories",
@@ -64,7 +40,7 @@ const POPULAR_CATEGORIES = [
     badgeClass: "",
     bgClass: "bg-[#F4F5F9]",
     image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&q=85",
-    to: "/products?category=Accessories",
+    to: "/category/accessories",
   },
   {
     title: "Furniture",
@@ -73,7 +49,7 @@ const POPULAR_CATEGORIES = [
     badgeClass: "",
     bgClass: "bg-[#FDF4EC]",
     image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=500&q=85",
-    to: "/products?category=Home",
+    to: "/category/furniture",
   },
 ];
 
@@ -166,8 +142,8 @@ const Home = () => {
               const Icon = cat.icon;
               return (
                 <Link
-                  key={cat.name}
-                  to={cat.query}
+                  key={cat.slug}
+                  to={`/category/${cat.slug}`}
                   className="flex items-center gap-3 px-2.5 py-2 rounded-xl text-[13.5px] font-medium text-gray-600 hover:text-[#F97316] hover:bg-orange-50/70 transition-colors group"
                 >
                   <Icon className="w-4 h-4 text-gray-400 group-hover:text-[#F97316] transition-colors shrink-0" />

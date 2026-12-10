@@ -16,14 +16,7 @@ import { logoutUser } from "../../redux/slices/authSlice";
 import { fetchCart } from "../../redux/slices/cartSlice";
 import { useCartAnimation } from "../../context/CartAnimationContext";
 
-const NAV_CATEGORIES = [
-  "Electronics",
-  "Clothing",
-  "Accessories",
-  "Home",
-  "Sports",
-  "Books",
-];
+import { SIDEBAR_CATEGORIES } from "../../utils/categoriesData";
 
 export const ShopioLogo = () => (
   <div className="flex items-center gap-2.5">
@@ -164,13 +157,13 @@ const Navbar = () => {
                     >
                       All Products
                     </Link>
-                    {NAV_CATEGORIES.map((cat) => (
+                    {SIDEBAR_CATEGORIES.map((cat) => (
                       <Link
-                        key={cat}
-                        to={`/products?category=${encodeURIComponent(cat)}`}
+                        key={cat.slug}
+                        to={`/category/${cat.slug}`}
                         className="block px-3 py-2 text-sm text-gray-600 hover:text-orange-600 hover:bg-orange-50 rounded-xl transition-colors"
                       >
-                        {cat}
+                        {cat.name}
                       </Link>
                     ))}
                   </motion.div>
